@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Issue Filters</title>
+  </head>
+  <body>
+    <main>
+      <h1>Issue filters</h1>
+
+      <form action="/" method="get">
+        <label for="issue-search">Search issues</label>
+        <input id="issue-search" name="q" type="search" autocomplete="off">
+
+        <div role="group" aria-label="Issue state filters">
+          {% for filter in filters %}
+            <button
+              type="button"
+              aria-pressed="{{ 'true' if loop.first else 'false' }}"
+            >
+              {{ filter }}
+            </button>
+          {% endfor %}
+        </div>
+
+        <button type="reset" aria-label="Reset filters">x</button>
+      </form>
+
+      <p id="filter-status" role="status" aria-live="polite">
+        Showing all issues.
+      </p>
+    </main>
+  </body>
+</html>
