@@ -10,24 +10,21 @@
       <h1>Issue filters</h1>
 
       <form action="/" method="get">
-        <label for="issue-search">Search issues</label>
+        <span>Search issues</span>
         <input id="issue-search" name="q" type="search" autocomplete="off">
 
-        <div role="group" aria-label="Issue state filters">
+        <div>
           {% for filter in filters %}
-            <button
-              type="button"
-              aria-pressed="{{ 'true' if loop.first else 'false' }}"
-            >
+            <button type="button">
               {{ filter }}
             </button>
           {% endfor %}
         </div>
 
-        <button type="reset" aria-label="Reset filters">x</button>
+        <button type="reset">x</button>
       </form>
 
-      <p id="filter-status" role="status" aria-live="polite">
+      <p id="filter-status">
         Showing all issues.
       </p>
     </main>
